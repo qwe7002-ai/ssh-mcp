@@ -1,0 +1,6 @@
+/ssh-mcp
+/ssh-mcp.exe
+/dist/
+*.test
+*.out
+/logs/
