@@ -3,12 +3,14 @@
 package sshclient
 
 import (
+	"bytes"
 	"errors"
 	"fmt"
 	"net"
 	"os"
 	"path/filepath"
 	"strconv"
+	"strings"
 	"sync"
 	"time"
 
@@ -159,6 +161,56 @@ func (d *Dialer) DialPassword(t Target, password string) (*ssh.Client, error) {
 		Timeout:         d.timeout,
 	}
 	return ssh.Dial("tcp", t.Address(), cfg)
+}
+
+// installKeyScript mirrors the real ssh-copy-id: it makes sure ~/.ssh exists
+// with the correct permissions and appends the key only if it is not already
+// present. It reads the key from stdin and prints "added" or "already-present".
+const installKeyScript = `set -e
+umask 077
+mkdir -p ~/.ssh
+touch ~/.ssh/authorized_keys
+chmod 700 ~/.ssh
+chmod 600 ~/.ssh/authorized_keys
+KEY=$(cat)
+if grep -qxF "$KEY" ~/.ssh/authorized_keys; then
+  echo "already-present"
+else
+  echo "$KEY" >> ~/.ssh/authorized_keys
+  echo "added"
+fi`
+
+// InstallAuthorizedKey connects to the target using a one-time password and
+// appends pubKey to the remote user's ~/.ssh/authorized_keys. It returns the
+// resulting status ("added" or "already-present"). This is the shared core of
+// both the ssh_copy_id MCP tool and the copy-id CLI command.
+func (d *Dialer) InstallAuthorizedKey(t Target, password, pubKey string) (string, error) {
+	pubKey = strings.TrimRight(pubKey, "\n") + "\n"
+
+	client, err := d.DialPassword(t, password)
+	if err != nil {
+		return "", fmt.Errorf("ssh dial (password): %w", err)
+	}
+	defer client.Close()
+
+	session, err := client.NewSession()
+	if err != nil {
+		return "", fmt.Errorf("ssh session: %w", err)
+	}
+	defer session.Close()
+
+	session.Stdin = strings.NewReader(pubKey)
+	var stdout, stderr bytes.Buffer
+	session.Stdout = &stdout
+	session.Stderr = &stderr
+	if err := session.Run("sh -c " + shellQuote(installKeyScript)); err != nil {
+		return "", fmt.Errorf("install key: %w (stderr: %s)", err, strings.TrimSpace(stderr.String()))
+	}
+	return strings.TrimSpace(stdout.String()), nil
+}
+
+func shellQuote(s string) string {
+	return "'" + strings.ReplaceAll(s, "'", `'\''`) + "'"
 }
 
 // SFTP wraps an SSH client and an SFTP client so they can be closed together.
