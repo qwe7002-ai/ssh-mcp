@@ -43,6 +43,38 @@ A 256-bit Ed25519 key is generated automatically on first launch.
 go build -o ssh-mcp ./cmd/ssh-mcp
 ```
 
+## Command-line usage
+
+The same binary doubles as a small CLI, so you can install the server's key on a
+host without going through an MCP client:
+
+```bash
+# Run the MCP server over stdio (default — this is what your MCP client calls).
+ssh-mcp
+ssh-mcp serve
+
+# Install the managed public key on a remote host (like ssh-copy-id).
+# You are prompted for the remote password (no echo).
+ssh-mcp copy-id alice@server.example.com
+ssh-mcp copy-id -p 2222 alice@server.example.com
+ssh-mcp copy-id -u alice -H server.example.com -p 2222
+
+# Print the managed public key (paste it into authorized_keys yourself).
+ssh-mcp show-key
+
+ssh-mcp version
+ssh-mcp help
+```
+
+`copy-id` reads the remote password from (in order): the `SSH_MCP_PASSWORD`
+environment variable, standard input when `--password-stdin` is given or stdin
+is not a terminal, or an interactive no-echo prompt. The password is used only
+for that single connection and is never stored. If no user is given (neither
+`user@host` nor `-u`), the local `$USER` is assumed.
+
+The CLI shares ssh-mcp's managed key pair and key storage, so a key installed
+via `ssh-mcp copy-id` works immediately with the `ssh_exec` and `sftp_*` tools.
+
 ## MCP client config
 
 Add to your MCP client config (example for Claude Desktop):

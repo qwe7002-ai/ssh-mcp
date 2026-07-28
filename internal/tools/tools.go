@@ -289,52 +289,17 @@ func (h *handlers) sshCopyID(_ context.Context, req mcp.CallToolRequest) (*mcp.C
 	if err != nil {
 		return errorResult("load public key: %v", err), nil
 	}
-	pub = strings.TrimRight(pub, "\n") + "\n"
 
-	client, err := h.dialer.DialPassword(t, password)
+	status, err := h.dialer.InstallAuthorizedKey(t, password, pub)
 	if err != nil {
-		return errorResult("ssh dial (password): %v", err), nil
-	}
-	defer client.Close()
-
-	session, err := client.NewSession()
-	if err != nil {
-		return errorResult("ssh session: %v", err), nil
-	}
-	defer session.Close()
-
-	// Mirror real ssh-copy-id: ensure ~/.ssh exists with correct perms,
-	// then append the key only if it isn't already present.
-	script := `set -e
-umask 077
-mkdir -p ~/.ssh
-touch ~/.ssh/authorized_keys
-chmod 700 ~/.ssh
-chmod 600 ~/.ssh/authorized_keys
-KEY=$(cat)
-if grep -qxF "$KEY" ~/.ssh/authorized_keys; then
-  echo "already-present"
-else
-  echo "$KEY" >> ~/.ssh/authorized_keys
-  echo "added"
-fi`
-	session.Stdin = strings.NewReader(pub)
-	var stdout, stderr bytes.Buffer
-	session.Stdout = &stdout
-	session.Stderr = &stderr
-	if err := session.Run("sh -c " + shellQuote(script)); err != nil {
-		return errorResult("install key: %v\nstderr: %s", err, stderr.String()), nil
+		return errorResult("%v", err), nil
 	}
 
 	return jsonResult(map[string]any{
-		"status": strings.TrimSpace(stdout.String()),
+		"status": status,
 		"host":   t.Address(),
 		"user":   t.User,
 	}), nil
-}
-
-func shellQuote(s string) string {
-	return "'" + strings.ReplaceAll(s, "'", `'\''`) + "'"
 }
 
 func (h *handlers) withSFTP(args map[string]any, fn func(sc *sshclient.SFTP) (*mcp.CallToolResult, error)) (*mcp.CallToolResult, error) {
