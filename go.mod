@@ -1,4 +1,4 @@
-module github.com/qwe7002/ssh-mcp
+module github.com/qwe7002-ai/ssh-mcp
 
 go 1.23
 

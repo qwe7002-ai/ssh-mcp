@@ -15,8 +15,8 @@ import (
 
 	"golang.org/x/term"
 
-	"github.com/qwe7002/ssh-mcp/internal/keys"
-	"github.com/qwe7002/ssh-mcp/internal/sshclient"
+	"github.com/qwe7002-ai/ssh-mcp/internal/keys"
+	"github.com/qwe7002-ai/ssh-mcp/internal/sshclient"
 )
 
 // newFlagSet returns a flag set that reports errors instead of calling

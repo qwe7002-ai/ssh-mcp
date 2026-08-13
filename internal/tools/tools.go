@@ -17,8 +17,8 @@ import (
 	"github.com/mark3labs/mcp-go/server"
 	"golang.org/x/crypto/ssh"
 
-	"github.com/qwe7002/ssh-mcp/internal/keys"
-	"github.com/qwe7002/ssh-mcp/internal/sshclient"
+	"github.com/qwe7002-ai/ssh-mcp/internal/keys"
+	"github.com/qwe7002-ai/ssh-mcp/internal/sshclient"
 )
 
 // Register attaches every ssh-mcp tool to the given MCP server.

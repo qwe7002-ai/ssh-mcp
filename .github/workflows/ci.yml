@@ -39,7 +39,7 @@ jobs:
           server = Path("cmd/ssh-mcp/main.go").read_text()
 
           assert manifest["name"] == "ssh-mcp"
-          assert manifest["version"] == "0.2.0"
+          assert manifest["version"] == "0.2.1"
           assert manifest["skills"] == "./skills/"
           assert manifest["mcpServers"] == "./.mcp.json"
           assert manifest["interface"]["displayName"] == "SSH MCP"
@@ -52,7 +52,7 @@ jobs:
           assert entry["source"]["url"] == "https://github.com/qwe7002-ai/ssh-mcp.git"
           assert skill.startswith("---\nname: ssh-operations\n")
           assert "[TODO:" not in skill
-          assert 'const version = "0.2.0"' in server
+          assert 'const version = "0.2.1"' in server
           PY
 
       - name: Verify go.mod is tidy

@@ -8,13 +8,13 @@ import (
 
 	"github.com/mark3labs/mcp-go/server"
 
-	"github.com/qwe7002/ssh-mcp/internal/cli"
-	"github.com/qwe7002/ssh-mcp/internal/keys"
-	"github.com/qwe7002/ssh-mcp/internal/sshclient"
-	"github.com/qwe7002/ssh-mcp/internal/tools"
+	"github.com/qwe7002-ai/ssh-mcp/internal/cli"
+	"github.com/qwe7002-ai/ssh-mcp/internal/keys"
+	"github.com/qwe7002-ai/ssh-mcp/internal/sshclient"
+	"github.com/qwe7002-ai/ssh-mcp/internal/tools"
 )
 
-const version = "0.2.0"
+const version = "0.2.1"
 
 func main() {
 	if err := dispatch(os.Args[1:]); err != nil {
