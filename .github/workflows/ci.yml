@@ -27,14 +27,12 @@ jobs:
         run: |
           python3 -m json.tool .codex-plugin/plugin.json >/dev/null
           python3 -m json.tool .mcp.json >/dev/null
-          python3 -m json.tool .agents/plugins/marketplace.json >/dev/null
           python3 - <<'PY'
           import json
           from pathlib import Path
 
           manifest = json.loads(Path(".codex-plugin/plugin.json").read_text())
           mcp = json.loads(Path(".mcp.json").read_text())
-          marketplace = json.loads(Path(".agents/plugins/marketplace.json").read_text())
           skill = Path("skills/ssh-operations/SKILL.md").read_text()
           server = Path("cmd/ssh-mcp/main.go").read_text()
 
@@ -45,11 +43,6 @@ jobs:
           assert manifest["interface"]["displayName"] == "SSH MCP"
           assert "ssh" in mcp["mcpServers"]
           assert mcp["mcpServers"]["ssh"]["cwd"] == "${PLUGIN_ROOT}"
-          assert marketplace["name"] == "ssh-mcp"
-          entry = marketplace["plugins"][0]
-          assert entry["name"] == "ssh-mcp"
-          assert entry["source"]["source"] == "url"
-          assert entry["source"]["url"] == "https://github.com/qwe7002-ai/ssh-mcp.git"
           assert skill.startswith("---\nname: ssh-operations\n")
           assert "[TODO:" not in skill
           assert 'const version = "0.2.1"' in server

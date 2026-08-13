@@ -54,12 +54,14 @@ When launched as a plugin, the managed SSH key is stored under the plugin's
 writable data directory (`${PLUGIN_DATA}/keys`) instead of the source or plugin
 cache directory.
 
-This repository also contains a repo marketplace manifest and a bundled
-`ssh-operations` skill. Install it directly from GitHub with the Codex CLI:
+This plugin includes the bundled `ssh-operations` skill and is distributed
+through the dedicated
+[`net-tool-plugins`](https://github.com/qwe7002-ai/net-tool-plugins)
+marketplace. Install it with the Codex CLI:
 
 ```bash
-codex plugin marketplace add qwe7002-ai/ssh-mcp --ref main
-codex plugin add ssh-mcp@ssh-mcp
+codex plugin marketplace add qwe7002-ai/net-tool-plugins --ref main
+codex plugin add ssh-mcp@net-tool-plugins
 ```
 
 These commands work in PowerShell, Command Prompt, and Unix shells. Start a new
