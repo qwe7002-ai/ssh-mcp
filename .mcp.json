@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "ssh": {
+      "command": "go",
+      "args": [
+        "run",
+        "./cmd/ssh-mcp",
+        "serve"
+      ],
+      "cwd": "${PLUGIN_ROOT}",
+      "env": {
+        "SSH_MCP_KEY_DIR": "${PLUGIN_DATA}/keys"
+      }
+    }
+  }
+}

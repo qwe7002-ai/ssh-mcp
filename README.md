@@ -37,6 +37,58 @@ Override the directory with the `SSH_MCP_KEY_DIR` environment variable.
 
 A 256-bit Ed25519 key is generated automatically on first launch.
 
+## Codex plugin
+
+This repository is a Codex plugin package. Its manifest lives at
+`.codex-plugin/plugin.json`, and `.mcp.json` starts the bundled MCP server over
+stdio.
+
+The plugin requires Go 1.23 or newer on the machine running Codex. Codex starts
+the server from the installed plugin directory with:
+
+```bash
+go run ./cmd/ssh-mcp serve
+```
+
+When launched as a plugin, the managed SSH key is stored under the plugin's
+writable data directory (`${PLUGIN_DATA}/keys`) instead of the source or plugin
+cache directory.
+
+To test it through a local marketplace, place this repository at
+`<marketplace-root>/plugins/ssh-mcp`, add the entry below to
+`<marketplace-root>/.agents/plugins/marketplace.json`, then install the
+marketplace and plugin with the Codex CLI.
+
+```json
+{
+  "name": "ssh-mcp-dev",
+  "interface": {
+    "displayName": "SSH MCP Development"
+  },
+  "plugins": [
+    {
+      "name": "ssh-mcp",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ssh-mcp"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Engineering"
+    }
+  ]
+}
+```
+
+```bash
+codex plugin marketplace add <marketplace-root>
+codex plugin add ssh-mcp@ssh-mcp-dev
+```
+
+Start a new Codex task after installing so the MCP tools are loaded.
+
 ## Build
 
 ```bash

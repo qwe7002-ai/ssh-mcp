@@ -1,0 +1,36 @@
+{
+  "name": "ssh-mcp",
+  "version": "0.1.0",
+  "description": "SSH and SFTP tools for Codex, including remote command execution and managed key installation.",
+  "author": {
+    "name": "qwe7002-ai",
+    "url": "https://github.com/qwe7002-ai"
+  },
+  "homepage": "https://github.com/qwe7002-ai/ssh-mcp",
+  "repository": "https://github.com/qwe7002-ai/ssh-mcp",
+  "keywords": [
+    "ssh",
+    "sftp",
+    "remote",
+    "mcp"
+  ],
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "SSH MCP",
+    "shortDescription": "Run SSH and SFTP operations from Codex",
+    "longDescription": "Connect Codex to remote hosts over SSH, run commands, transfer files with SFTP, and install a plugin-managed public key.",
+    "developerName": "qwe7002-ai",
+    "category": "Engineering",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/qwe7002-ai/ssh-mcp",
+    "defaultPrompt": [
+      "Run a command on my remote server over SSH.",
+      "List and inspect files on a remote host with SFTP.",
+      "Install SSH MCP's managed public key on a server."
+    ],
+    "brandColor": "#0F172A"
+  }
+}
