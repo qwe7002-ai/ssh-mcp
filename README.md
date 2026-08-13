@@ -54,40 +54,16 @@ When launched as a plugin, the managed SSH key is stored under the plugin's
 writable data directory (`${PLUGIN_DATA}/keys`) instead of the source or plugin
 cache directory.
 
-To test it through a local marketplace, place this repository at
-`<marketplace-root>/plugins/ssh-mcp`, add the entry below to
-`<marketplace-root>/.agents/plugins/marketplace.json`, then install the
-marketplace and plugin with the Codex CLI.
-
-```json
-{
-  "name": "ssh-mcp-dev",
-  "interface": {
-    "displayName": "SSH MCP Development"
-  },
-  "plugins": [
-    {
-      "name": "ssh-mcp",
-      "source": {
-        "source": "local",
-        "path": "./plugins/ssh-mcp"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Engineering"
-    }
-  ]
-}
-```
+This repository also contains a repo marketplace manifest and a bundled
+`ssh-operations` skill. Install it directly from GitHub with the Codex CLI:
 
 ```bash
-codex plugin marketplace add <marketplace-root>
-codex plugin add ssh-mcp@ssh-mcp-dev
+codex plugin marketplace add qwe7002-ai/ssh-mcp --ref main
+codex plugin add ssh-mcp@ssh-mcp
 ```
 
-Start a new Codex task after installing so the MCP tools are loaded.
+These commands work in PowerShell, Command Prompt, and Unix shells. Start a new
+Codex task after installing so the skill and MCP tools are loaded.
 
 ## Build
 

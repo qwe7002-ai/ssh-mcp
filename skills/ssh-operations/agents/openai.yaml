@@ -1,0 +1,4 @@
+interface:
+  display_name: "SSH Operations"
+  short_description: "Operate remote hosts safely over SSH and SFTP"
+  default_prompt: "Use $ssh-operations to inspect a remote host and report its status."

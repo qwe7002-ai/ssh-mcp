@@ -1,6 +1,6 @@
 {
   "name": "ssh-mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "SSH and SFTP tools for Codex, including remote command execution and managed key installation.",
   "author": {
     "name": "qwe7002-ai",
@@ -14,6 +14,7 @@
     "remote",
     "mcp"
   ],
+  "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "SSH MCP",
