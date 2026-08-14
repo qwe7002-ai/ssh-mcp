@@ -92,9 +92,13 @@ ssh-mcp copy-id -u alice -H server.example.com -p 2222
 # Print the managed public key (paste it into authorized_keys yourself).
 ssh-mcp show-key
 
-ssh-mcp version
-ssh-mcp help
+ssh-mcp --version
+ssh-mcp --help
+ssh-mcp copy-id --help
 ```
+
+The command tree is built with [cobra](https://github.com/spf13/cobra), so every
+command supports `--help` and shell completion (`ssh-mcp completion <shell>`).
 
 `copy-id` reads the remote password from (in order): the `SSH_MCP_PASSWORD`
 environment variable, standard input when `--password-stdin` is given or stdin
